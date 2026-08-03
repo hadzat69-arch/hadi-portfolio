@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdou Hadi Zato — Portfolio professionnel</title>
+<meta name="description" content="Consultant en Transformation Digitale, Intelligence Artificielle et Business Analysis. Portfolio de projets : 406 Control, AI Business Analyst, audits web et accompagnement des PME.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141F33;
+    --ink-soft:#4C5A72;
+    --paper:#F1ECDE;
+    --paper-dim:#E7E0CD;
+    --amber:#D89B2E;
+    --amber-ink:#7A5A14;
+    --teal:#1F6F54;
+    --teal-ink:#134536;
+    --line:#3C5B86;
+    --white:#FBF9F3;
+    --radius:2px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ul{list-style:none;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(20,31,51,0.96);
+    color:var(--white);
+    font-family:var(--mono);
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    backdrop-filter:blur(4px);
+  }
+  .nav-brand{font-family:var(--display); font-weight:600; font-size:0.95rem; letter-spacing:0.02em;}
+  .nav-links{display:flex; gap:28px;}
+  .nav-links a{text-transform:uppercase; opacity:0.8; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1; color:var(--amber);}
+  .nav-cta{
+    border:1px solid var(--amber); color:var(--amber);
+    padding:6px 14px; border-radius:var(--radius);
+    text-transform:uppercase; transition:background .2s, color .2s;
+  }
+  .nav-cta:hover{background:var(--amber); color:var(--ink);}
+  @media (max-width:720px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--ink);
+    color:var(--white);
+    padding:14vh 6vw 12vh;
+    overflow:hidden;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    background-position:center;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 20% 20%, rgba(20,31,51,0.2), rgba(20,31,51,0.94) 65%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; max-width:900px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:0.8rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--amber); margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    line-height:1.03; letter-spacing:-0.01em;
+    margin-bottom:20px;
+  }
+  .hero .role{
+    font-family:var(--mono); font-size:clamp(0.95rem, 1.6vw, 1.15rem);
+    color:#C9D3E4; max-width:640px; margin-bottom:28px;
+  }
+  .hero .pitch{
+    font-size:1.08rem; color:#DCE2EE; max-width:600px; font-weight:400;
+  }
+  .hero-stamp{
+    position:absolute; right:6vw; top:12vh;
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.08em;
+    border:1px dashed var(--amber); color:var(--amber);
+    padding:10px 14px; transform:rotate(4deg);
+    text-transform:uppercase; opacity:0.85;
+  }
+  @media (max-width:720px){ .hero-stamp{display:none;} }
+
+  /* ---------- SECTION SHELLS ---------- */
+  section{padding:11vh 6vw;}
+  .section-head{max-width:720px; margin-bottom:6vh;}
+  .section-num{
+    font-family:var(--mono); font-size:0.8rem; color:var(--teal-ink);
+    letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:10px;
+  }
+  .section-head h2{
+    font-family:var(--display); font-weight:600;
+    font-size:clamp(1.7rem, 3.4vw, 2.4rem);
+  }
+  .section-head p{color:var(--ink-soft); margin-top:14px; max-width:60ch;}
+
+  /* ---------- DOSSIERS (PROJECTS) ---------- */
+  .dossiers{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(340px,1fr));
+    gap:34px;
+  }
+  .dossier{
+    position:relative;
+    background:var(--white);
+    border:1px solid var(--paper-dim);
+    box-shadow:6px 6px 0 var(--paper-dim);
+    padding:34px 28px 28px;
+    opacity:0; transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .dossier.visible{opacity:1; transform:translateY(0);}
+  .dossier-tab{
+    position:absolute; top:-14px; left:28px;
+    background:var(--ink); color:var(--white);
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.06em;
+    padding:4px 10px;
+  }
+  .status{
+    display:inline-block; font-family:var(--mono); font-size:0.72rem;
+    letter-spacing:0.03em; padding:4px 10px; border-radius:var(--radius);
+    transform:rotate(-1.5deg); margin-bottom:16px; text-transform:uppercase;
+    border:1px dashed currentColor;
+  }
+  .status--dev{color:var(--amber-ink); background:rgba(216,155,46,0.14);}
+  .status--live{color:var(--teal-ink); background:rgba(31,111,84,0.12);}
+
+  .dossier h3{font-family:var(--display); font-weight:600; font-size:1.4rem; margin-bottom:6px;}
+  .dossier .tagline{color:var(--ink-soft); font-size:0.95rem; margin-bottom:22px;}
+
+  .field{margin-bottom:18px;}
+  .field:last-child{margin-bottom:0;}
+  .field .label{
+    display:block; font-family:var(--mono); font-size:0.72rem;
+    text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft);
+    border-bottom:1px solid var(--paper-dim); padding-bottom:4px; margin-bottom:8px;
+  }
+  .field p{font-size:0.94rem;}
+  .field ul li{font-size:0.94rem; position:relative; padding-left:16px; margin-bottom:4px;}
+  .field ul li::before{content:"–"; position:absolute; left:0; color:var(--teal);}
+  .role-list li::before{content:"✔"; font-size:0.75em; top:2px;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-groups{display:grid; gap:36px;}
+  .skill-group h4{
+    font-family:var(--mono); font-size:0.8rem; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--teal-ink); margin-bottom:14px;
+  }
+  .tag-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .tag{
+    font-family:var(--mono); font-size:0.82rem;
+    border:1px solid var(--ink); padding:6px 12px;
+    background:var(--white); transition:background .2s, color .2s;
+  }
+  .tag:hover{background:var(--ink); color:var(--white);}
+
+  /* ---------- ABOUT STRIP ---------- */
+  .about{
+    background:var(--ink); color:var(--white); padding:9vh 6vw;
+  }
+  .about p{max-width:70ch; font-size:1.1rem; color:#DCE2EE;}
+  .about strong{color:var(--amber); font-weight:600;}
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    background:var(--paper-dim); padding:9vh 6vw 6vh;
+    display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between; align-items:flex-end;
+  }
+  footer h2{font-family:var(--display); font-size:clamp(1.6rem,3vw,2.2rem); max-width:480px;}
+  .contact-actions{display:flex; flex-direction:column; gap:12px; font-family:var(--mono); font-size:0.9rem;}
+  .contact-actions a{
+    border-bottom:1px solid var(--ink); padding-bottom:2px; width:fit-content;
+    transition:color .2s, border-color .2s;
+  }
+  .contact-actions a:hover{color:var(--teal-ink); border-color:var(--teal-ink);}
+  .fine-print{
+    width:100%; margin-top:40px; font-family:var(--mono); font-size:0.72rem;
+    color:var(--ink-soft); border-top:1px solid #cfc6ac; padding-top:18px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <span class="nav-brand">A. HADI ZATO</span>
+  <div class="nav-links">
+    <a href="#projets">Projets</a>
+    <a href="#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="#contact">Me contacter</a>
+</nav>
+
+<header class="hero">
+  <span class="hero-stamp">Dossier N°00 — Profil</span>
+  <div class="hero-inner">
+    <span class="eyebrow">Portfolio professionnel</span>
+    <h1>Abdou Hadi Zato</h1>
+    <p class="role">Consultant en Transformation Digitale · Intelligence Artificielle · Business Analysis · Conception d'Applications</p>
+    <p class="pitch">J'accompagne les entreprises, PME, artisans et organisations dans la conception de solutions numériques intelligentes, l'automatisation des processus et la transformation digitale grâce à l'intelligence artificielle.</p>
+  </div>
+</header>
+
+<section class="about">
+  <p>Du cahier au tableau de bord&nbsp;: je transforme des processus manuels en <strong>systèmes numériques structurés</strong> — analyse métier, architecture fonctionnelle, prototypage IA et documentation technique, au service d'organisations en Afrique de l'Ouest.</p>
+</section>
+
+<section id="projets">
+  <div class="section-head">
+    <span class="section-num">Sommaire · 01</span>
+    <h2>Projets & réalisations</h2>
+    <p>Sept dossiers actifs, du produit SaaS aux agents IA d'analyse métier, en passant par l'accompagnement direct des PME.</p>
+  </div>
+
+  <div class="dossiers">
+
+    <article class="dossier" data-tab="01">
+      <span class="dossier-tab">N°01</span>
+      <span class="status status--dev">🟡 MVP en développement</span>
+      <h3>406 Control</h3>
+      <p class="tagline">ERP & CRM intelligent pour artisans, PME et consultants</p>
+      <div class="field">
+        <span class="label">Problématique</span>
+        <p>Les petites entreprises africaines gèrent encore leurs activités au cahier ou sur Excel, avec pour conséquences pertes financières, erreurs de facturation, mauvais suivi des clients et absence de tableaux de bord.</p>
+      </div>
+      <div class="field">
+        <span class="label">Solution</span>
+        <ul>
+          <li>Facturation</li><li>Dépenses</li><li>CRM</li><li>Trésorerie</li><li>Rapports</li><li>Tableau de bord</li>
+        </ul>
+      </div>
+      <div class="field">
+        <span class="label">Mon rôle</span>
+        <ul class="role-list">
+          <li>Business Analysis</li><li>Architecture fonctionnelle</li><li>Rédaction des DAT</li><li>Prototypage IA</li><li>Conception UX</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="dossier">
+      <span class="dossier-tab">N°02</span>
+      <span class="status status--dev">🟡 Prototype avancé</span>
+      <h3>AI Business Analyst</h3>
+      <p class="tagline">Agent IA d'analyse métier</p>
+      <div class="field">
+        <span class="label">Objectif</span>
+        <p>Créer un agent IA capable de transformer une idée de projet en cahier des charges, DAT, user stories, cas d'utilisation et diagrammes fonctionnels.</p>
+      </div>
+      <div class="field">
+        <span class="label">Technologies</span>
+        <ul><li>IA générative</li><li>Prompt Engineering</li><li>Workflow IA</li></ul>
+      </div>
+      <div class="field">
+        <span class="label">Mon rôle</span>
+        <ul class="role-list"><li>Concepteur</li><li>Architecte fonctionnel</li></ul>
+      </div>
+    </article>
+
+    <article class="dossier">
+      <span class="dossier-tab">N°03</span>
+      <span class="status status--dev">🟡 Prototype</span>
+      <h3>AI Documentation Assistant</h3>
+      <p class="tagline">Générateur intelligent de documentation</p>
+      <div class="field">
+        <span class="label">Objectif</span>
+        <p>Automatiser la création de DAT, spécifications techniques, documentation utilisateur et manuels d'installation.</p>
+      </div>
+      <div class="field">
+        <span class="label">Valeur</span>
+        <p>Réduire de plusieurs jours le temps consacré à la rédaction documentaire.</p>
+      </div>
+    </article>
+
+    <article class="dossier">
+      <span class="dossier-tab">N°04</span>
+      <span class="status status--live">🟢 Compétence opérationnelle</span>
+      <h3>Web Quality Audit</h3>
+      <p class="tagline">Audit qualité de sites web</p>
+      <div class="field">
+        <span class="label">Activités</span>
+        <ul><li>Audit UX</li><li>Audit Accessibilité</li><li>Audit Performance</li><li>Audit SEO</li><li>Audit Qualité</li></ul>
+      </div>
+      <div class="field">
+        <span class="label">Certification</span>
+        <p>Web Quality Audit</p>
+      </div>
+    </article>
+
+    <article class="dossier">
+      <span class="dossier-tab">N°05</span>
+      <span class="status status--live">🟢 Compétence acquise</span>
+      <h3>Monitoring & Evaluation Digital</h3>
+      <p class="tagline">Digitalisation du suivi-évaluation</p>
+      <div class="field">
+        <span class="label">Objectif</span>
+        <p>Concevoir des solutions numériques pour la collecte de données, les indicateurs, les tableaux de bord, le RBM, le LogFrame et le reporting.</p>
+      </div>
+      <div class="field">
+        <span class="label">Certification</span>
+        <p>FHI360 — Suivi-Évaluation</p>
+      </div>
+    </article>
+
+    <article class="dossier">
+      <span class="dossier-tab">N°06</span>
+      <span class="status status--dev">🟡 En évolution</span>
+      <h3>AI Application Factory</h3>
+      <p class="tagline">Développement rapide d'applications avec l'IA</p>
+      <div class="field">
+        <span class="label">Principe</span>
+        <p>Utiliser plusieurs agents IA spécialisés pour analyser le besoin, concevoir, développer, tester, documenter et corriger automatiquement.</p>
+      </div>
+      <div class="field">
+        <span class="label">Valeur</span>
+        <p>Réduire fortement le temps de développement.</p>
+      </div>
+    </article>
+
+    <article class="dossier">
+      <span class="dossier-tab">N°07</span>
+      <span class="status status--live">🟢 Activité freelance</span>
+      <h3>Digital Transformation Consulting</h3>
+      <p class="tagline">Accompagnement des PME</p>
+      <div class="field">
+        <span class="label">Prestations</span>
+        <ul>
+          <li>Analyse métier</li><li>Automatisation</li><li>Transformation digitale</li><li>IA</li>
+          <li>Architecture fonctionnelle</li><li>Gestion documentaire</li><li>Assistance à maîtrise d'ouvrage</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="competences">
+  <div class="section-head">
+    <span class="section-num">Sommaire · 02</span>
+    <h2>Compétences & technologies</h2>
+  </div>
+  <div class="skills-groups">
+    <div class="skill-group">
+      <h4>Intelligence artificielle & innovation</h4>
+      <div class="tag-row">
+        <span class="tag">Artificial Intelligence</span>
+        <span class="tag">AI Agents</span>
+        <span class="tag">Prompt Engineering</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Business & méthodes</h4>
+      <div class="tag-row">
+        <span class="tag">Business Analysis</span>
+        <span class="tag">Product Management</span>
+        <span class="tag">Requirements Engineering</span>
+        <span class="tag">Digital Transformation</span>
+        <span class="tag">Monitoring & Evaluation</span>
+        <span class="tag">RBM</span>
+        <span class="tag">LogFrame</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h4>Technique & outils</h4>
+      <div class="tag-row">
+        <span class="tag">BPMN</span>
+        <span class="tag">UML</span>
+        <span class="tag">ERP</span>
+        <span class="tag">CRM</span>
+        <span class="tag">UX Design</span>
+        <span class="tag">SQL</span>
+        <span class="tag">API</span>
+        <span class="tag">Git</span>
+        <span class="tag">Python</span>
+        <span class="tag">Flutter</span>
+        <span class="tag">React</span>
+        <span class="tag">Laravel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Discutons de votre projet de transformation digitale.</h2>
+  <div class="contact-actions">
+    <a href="https://www.linkedin.com/in/abdou-hadizato-570ba5410" target="_blank" rel="noopener">→ LinkedIn</a>
+    <a href="mailto:hadzat69@gmail.com">→ Email</a>
+    <a href="https://github.com/hadzat69-arch" target="_blank" rel="noopener">→ GitHub</a>
+  </div>
+  <p class="fine-print">Abdou Hadi Zato — Bembéréké / Parakou, Bénin. Portfolio mis à jour en 2026.</p>
+</footer>
+
+<script>
+  const dossiers = document.querySelectorAll('.dossier');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.15});
+  dossiers.forEach(d => io.observe(d));
+</script>
+
+</body>
+</html>
