@@ -161,6 +161,8 @@
     border-bottom:1px solid var(--paper-dim); padding-bottom:4px; margin-bottom:8px;
   }
   .field p{font-size:0.94rem;}
+  .field p a{color:var(--teal-ink); text-decoration:underline; text-underline-offset:2px;}
+  .field p a:hover{color:var(--ink);}
   .field ul li{font-size:0.94rem; position:relative; padding-left:16px; margin-bottom:4px;}
   .field ul li::before{content:"–"; position:absolute; left:0; color:var(--teal);}
   .role-list li::before{content:"✔"; font-size:0.75em; top:2px;}
@@ -298,16 +300,28 @@
 
     <article class="dossier">
       <span class="dossier-tab">N°04</span>
-      <span class="status status--live">🟢 Compétence opérationnelle</span>
-      <h3>Web Quality Audit</h3>
-      <p class="tagline">Audit qualité de sites web</p>
+      <span class="status status--dev">🟡 En amélioration continue — v3.0</span>
+      <h3>406 TrustAudit AI Pro</h3>
+      <p class="tagline">Plateforme d'audit qualité web automatisé & intelligence sémantique</p>
       <div class="field">
-        <span class="label">Activités</span>
-        <ul><li>Audit UX</li><li>Audit Accessibilité</li><li>Audit Performance</li><li>Audit SEO</li><li>Audit Qualité</li></ul>
+        <span class="label">Objectif</span>
+        <p>Automatiser l'audit qualité d'un site web (UX, SEO, Performance, Technique, Accessibilité & Légal) à partir d'un référentiel unique de 63 critères inspiré d'Opquast, avec notation, plan d'action priorisé et génération de rapport.</p>
       </div>
       <div class="field">
-        <span class="label">Certification</span>
-        <p>Web Quality Audit</p>
+        <span class="label">Cas d'usage réel</span>
+        <p>Audit correctif mené pour CSID Africa (csidafrica.org, 33 pages) : score global 4,0/10, 20 critères évalués sur 5 axes, 3 problèmes majeurs identifiés (absence de balise H1, absence de bandeau cookies RGPD, temps de chargement 2× supérieur au seuil), plan d'action classé en "quick wins" et "chantiers structurels".</p>
+      </div>
+      <div class="field">
+        <span class="label">Technologies</span>
+        <ul><li>IA générative (Grok via OpenRouter)</li><li>Analyse sémantique automatisée</li><li>Référentiel RQ406 (63 critères)</li></ul>
+      </div>
+      <div class="field">
+        <span class="label">Mon rôle</span>
+        <ul class="role-list"><li>Conception de l'outil</li><li>Rédaction du référentiel</li><li>Auditeur</li></ul>
+      </div>
+      <div class="field">
+        <span class="label">Preuve</span>
+        <p><a href="assets/rapport-trustaudit-csidafrica.pdf" target="_blank" rel="noopener">→ Consulter le rapport d'audit complet (PDF)</a></p>
       </div>
     </article>
 
