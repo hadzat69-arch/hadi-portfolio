@@ -26,7 +26,7 @@ assets/
 ## Ressources encore attendues
 
 - Photo de profil : `assets/profile/portrait.jpg`
-- Captures de 406 Control et 406 AI Assistant
+- Captures de 406 AI Assistant
 - Lien GitHub de chaque projet (seul Desktop-Alert est relié pour l'instant)
 - CV : le bouton reste désactivé tant que le fichier n'est pas fourni
 
