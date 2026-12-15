@@ -1,39 +1,37 @@
-# Portfolio — Abdou Hadi Zato
+# Portfolio : Abdou Hadi Zato
 
-Dépôt : `hadzat69-arch/hadi-portfolio`
-URL finale du site : **https://hadzat69-arch.github.io/hadi-portfolio/**
+Site one-page bilingue (EN / FR) présentant mes projets numériques réalisés avec l'appui de l'IA.
 
-## Mettre en ligne (sans ligne de commande)
+Site : https://hadzat69-arch.github.io/hadi-portfolio/
 
-Tu as déjà créé le dépôt `hadi-portfolio` (public, avec README). Le plus simple :
+## Structure
 
-1. Ouvre `https://github.com/hadzat69-arch/hadi-portfolio`
-2. Clique **Add file → Upload files**
-3. Glisse le fichier `index.html` (celui fourni ici) dans la zone de dépôt
-4. En bas de page, clique **Commit changes**
-5. Va dans **Settings → Pages**
-6. Sous **Build and deployment → Source**, choisis **Deploy from a branch**
-7. Sous **Branch**, choisis **main** et **/ (root)**, puis **Save**
-8. Attends 1 à 2 minutes : le site est en ligne à l'adresse
-   `https://hadzat69-arch.github.io/hadi-portfolio/`
+```
+index.html          page unique : accueil, à propos, projets, compétences, formation, contact
+css/style.css       palette Midnight / Navy / Ivory / Amber / Sage, responsive, animations discrètes
+js/translations.js  textes EN et FR (clés data-i18n)
+js/main.js          sélecteur de langue, apparition au défilement (désactivée si reduced-motion)
+assets/
+  profile/          portrait.jpg (à ajouter)
+  projects/         captures de chaque projet
+  cv/               CV (à ajouter quand il sera prêt)
+```
 
-## Coordonnées déjà intégrées dans le site
+## Modifier le contenu
 
-Le footer du portfolio pointe déjà vers :
-- LinkedIn : `linkedin.com/in/abdou-hadizato-570ba5410`
-- Email : `hadzat69@gmail.com`
-- GitHub : `github.com/hadzat69-arch`
+- Un texte visible : modifier la clé correspondante dans `js/translations.js` (EN et FR).
+- Un projet : modifier sa carte dans `index.html`, section `#projects`.
+- Le statut d'un projet suit l'état réel : Opérationnel, En développement, En test, Concept.
 
-Si l'un de ces liens change, modifie-le directement dans `index.html`, section `<footer id="contact">`.
+## Ressources encore attendues
 
-## Ajouter le lien sur LinkedIn
+- Photo de profil : `assets/profile/portrait.jpg`
+- Captures de 406 Control, TrustAudit et 406 AI Assistant
+- Lien GitHub de chaque projet (seul Desktop-Alert est relié pour l'instant)
+- CV : le bouton reste désactivé tant que le fichier n'est pas fourni
 
-Une fois le site en ligne :
-- Va dans ton profil LinkedIn → section **En vedette (Featured)** → **Ajouter un lien**
-- Colle : `https://hadzat69-arch.github.io/hadi-portfolio/`
+## Principes
 
-## Notes de design
-
-- Palette et typographie inspirées de l'univers du "dossier technique" (DAT, cahier des charges) : fond bleu nuit façon plan d'architecte, cartes "dossier" avec onglet et tampon de statut, police mono pour les labels.
-- Les statuts 🟡/🟢 reprennent exactement ceux de ton contenu d'origine.
-- Site responsive (mobile, tablette, desktop), sans dépendance externe autre que Google Fonts.
+- Aucun faux fichier, aucun bouton sans destination.
+- Aucune donnée confidentielle de client dans les captures.
+- Les projets en développement sont présentés comme tels, sans être présentés comme des produits finis.
